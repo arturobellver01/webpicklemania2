@@ -136,7 +136,7 @@ foreach ($items as $item) {
         $safeConfiguration = $productId === 'picklemania-superpibes-kit'
             ? ['shirtEdition' => $configuration['shirtEdition'], 'shirtSize' => $configuration['shirtSize'], 'pantsEdition' => $configuration['pantsEdition'], 'pantsSize' => $configuration['pantsSize'], 'personalizationName' => $personalizationName]
             : ['edition' => $configuration['edition'], 'size' => $configuration['size'], 'personalizationName' => $personalizationName];
-        $configurationSummaries[] = $productId . ': ' . json_encode($safeConfiguration, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $configurationMetadata[$metadataIndex]['configuration'] = $safeConfiguration;
     }
 }
 
