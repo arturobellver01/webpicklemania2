@@ -58,7 +58,7 @@ if (!is_array($items) || count($items) === 0) {
 
 $lineItems = [];
 $subtotalCents = 0;
-$configurationSummaries = [];
+$configurationMetadata = [];
 
 foreach ($items as $item) {
     if (!is_array($item)) {
@@ -77,6 +77,9 @@ foreach ($items as $item) {
     }
 
     $configuration = is_array($item['configuration'] ?? null) ? $item['configuration'] : [];
+    // Cada posición conserva la relación exacta entre artículo, cantidad y variantes.
+    $configurationMetadata[] = ['product_id' => $productId, 'quantity' => $quantity, 'configuration' => []];
+    $metadataIndex = count($configurationMetadata) - 1;
     $editions = ['pro', 'competition'];
     $sizes = ['XS', 'S', 'M', 'L', 'XL'];
     if ($quantity === false) { http_response_code(400); echo json_encode(['error' => 'Cantidad no válida.']); exit; }
@@ -85,7 +88,12 @@ foreach ($items as $item) {
     } elseif ($productId === 'picklemania-womens-top') {
         $flags = $configuration['flags'] ?? [];
         $validTop = in_array($configuration['color'] ?? '', ['Blanco', 'Negro'], true) && in_array($configuration['size'] ?? '', $sizes, true) && is_bool($configuration['personalized'] ?? null);
-        if (($configuration['personalized'] ?? false) === true) $validTop = $validTop && trim((string)($configuration['personalizationName'] ?? '')) !== '' && mb_strlen(trim((string)($configuration['personalizationName'] ?? ''))) <= 24 && is_array($flags) && count($flags) > 0;
+        if (($configuration['personalized'] ?? false) === true) {
+            $allowedFlags = ['España', 'Francia', 'Italia', 'Portugal', 'Alemania', 'Reino Unido', 'Otra'];
+            $validFlags = is_array($flags) && count($flags) >= 1 && count($flags) <= count($allowedFlags) && count(array_unique($flags)) === count($flags);
+            if ($validFlags) foreach ($flags as $flag) { if (!in_array($flag, $allowedFlags, true)) { $validFlags = false; break; } }
+            $validTop = $validTop && trim((string)($configuration['personalizationName'] ?? '')) !== '' && mb_strlen(trim((string)($configuration['personalizationName'] ?? ''))) <= 24 && $validFlags;
+        }
         if (!$validTop) { http_response_code(400); echo json_encode(['error' => 'Configuración de TOP PICKLEMANIA no válida.']); exit; }
     } elseif (str_starts_with($productId, 'picklemania-superpibes-') && (!in_array($configuration['edition'] ?? '', $editions, true) || !in_array($configuration['size'] ?? '', $sizes, true))) { http_response_code(400); echo json_encode(['error' => 'Configuración de producto no válida.']); exit; }
 
@@ -122,13 +130,13 @@ foreach ($items as $item) {
     }
     if ($productId === 'picklemania-womens-top') {
         $safeConfiguration = ['color' => $configuration['color'], 'size' => $configuration['size'], 'personalized' => $configuration['personalized'], 'personalizationName' => $configuration['personalized'] ? trim((string)$configuration['personalizationName']) : '', 'flags' => $configuration['personalized'] ? array_values($configuration['flags']) : []];
-        $configurationSummaries[] = $productId . ': ' . json_encode($safeConfiguration, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $configurationMetadata[$metadataIndex]['configuration'] = $safeConfiguration;
     }
     if (str_starts_with($productId, 'picklemania-superpibes-')) {
         $safeConfiguration = $productId === 'picklemania-superpibes-kit'
             ? ['shirtEdition' => $configuration['shirtEdition'], 'shirtSize' => $configuration['shirtSize'], 'pantsEdition' => $configuration['pantsEdition'], 'pantsSize' => $configuration['pantsSize'], 'personalizationName' => $personalizationName]
             : ['edition' => $configuration['edition'], 'size' => $configuration['size'], 'personalizationName' => $personalizationName];
-        $configurationSummaries[] = $productId . ': ' . json_encode($safeConfiguration, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $configurationMetadata[$metadataIndex]['configuration'] = $safeConfiguration;
     }
 }
 
@@ -227,6 +235,37 @@ try {
         }
     }
 
+    // Stripe limita cada valor de metadata a 500 caracteres y cada objeto a 50 claves.
+    // Se guarda un registro JSON independiente por artículo, tanto en Checkout Session
+    // como en PaymentIntent, evitando truncar el conjunto completo del carrito.
+    if (count($configurationMetadata) > 41) {
+        http_response_code(400);
+        echo json_encode(['error' => 'El pedido supera el máximo de 41 líneas configurables. Divide el pedido para continuar.']);
+        exit;
+    }
+
+    $orderMetadata = [
+        'schema_version' => '2',
+        'item_count' => (string)count($configurationMetadata),
+        'customer_name' => $customerParams['name'] ?? '',
+        'customer_phone' => $customerParams['phone'] ?? '',
+        'shipping_country' => $customerParams['address']['country'] ?? '',
+        'shipping_postal' => $customerParams['address']['postal_code'] ?? '',
+        'shipping_city' => $customerParams['address']['city'] ?? '',
+        'shipping_line1' => $customerParams['address']['line1'] ?? '',
+        'shipping_state' => $customerParams['address']['state'] ?? '',
+    ];
+
+    foreach ($configurationMetadata as $index => $itemMetadata) {
+        $encodedItem = json_encode($itemMetadata, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if ($encodedItem === false || strlen($encodedItem) > 500) {
+            http_response_code(400);
+            echo json_encode(['error' => 'La configuración de uno de los artículos es demasiado extensa.']);
+            exit;
+        }
+        $orderMetadata['item_' . $index] = $encodedItem;
+    }
+
     $checkoutSessionParams = [
         'mode' => 'payment',
         'line_items' => $lineItems,
@@ -234,17 +273,8 @@ try {
         'success_url' => (string)$config['success_url'],
         'cancel_url' => (string)$config['cancel_url'],
         'customer_email' => $customerParams['email'] ?? null,
-        'metadata' => [
-            'customer_name' => $customerParams['name'] ?? '',
-            'customer_phone' => $customerParams['phone'] ?? '',
-            'shipping_country' => $customerParams['address']['country'] ?? '',
-            'shipping_postal' => $customerParams['address']['postal_code'] ?? '',
-            'shipping_city' => $customerParams['address']['city'] ?? '',
-            'shipping_line1' => $customerParams['address']['line1'] ?? '',
-            'shipping_state' => $customerParams['address']['state'] ?? '',
-            // Las opciones de talla, edición y nombre llegan a Stripe sin perderse en los metadatos de la sesión.
-            'product_configurations' => substr(implode(' | ', $configurationSummaries), 0, 500),
-        ],
+        'metadata' => $orderMetadata,
+        'payment_intent_data' => ['metadata' => $orderMetadata],
     ];
 
     error_log('[Stripe Checkout] Creating session with allow_promotion_codes=' . ($checkoutSessionParams['allow_promotion_codes'] ? 'true' : 'false'));

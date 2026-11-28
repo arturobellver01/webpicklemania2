@@ -10,6 +10,11 @@
     <loc>https://picklemaniaweb.es/coleccion</loc>
   </url>
   <url>
+    <loc>https://picklemaniaweb.es/ropa-deportiva</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://picklemaniaweb.es/producto-black-paddle</loc>
   </url>
   <url>

@@ -291,3 +291,33 @@ body {
 .collection-top-placeholder span { font: 800 1.25rem Montserrat, sans-serif; color: var(--brand-black); }
 .collection-top-placeholder small { font-size: .8rem; }
 .cart-image-placeholder { display: grid; place-items: center; align-content: center; border-radius: 1rem; background: var(--brand-light); color: var(--brand-gray-500); font: 700 .7rem/1.35 Montserrat, sans-serif; text-align: center; }
+
+
+/* Editorial de ropa deportiva Picklemania */
+.apparel-hero{position:relative;min-height:min(760px,82vh);display:flex;align-items:flex-end;overflow:hidden;background:var(--brand-black);color:#fff}
+.apparel-hero__image{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,17,18,.88),rgba(15,17,18,.24)),linear-gradient(0deg,rgba(15,17,18,.55),transparent 60%);background-color:#303633}
+.apparel-hero__content{position:relative;z-index:1;width:min(100%,1280px);margin:0 auto;padding:clamp(3rem,8vw,7rem) 1.5rem}
+.apparel-hero h1{font-size:clamp(3.2rem,8vw,7.5rem);line-height:.98;letter-spacing:-.055em;margin:1.2rem 0;max-width:900px}
+.apparel-hero__content>p:not(.eyebrow){font-size:clamp(1rem,1.6vw,1.25rem);color:rgba(255,255,255,.78);max-width:540px;margin-bottom:2rem}
+.apparel-category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.25rem}
+.apparel-category{grid-column:span 3;display:block;color:var(--brand-black)}
+.apparel-category--wide{grid-column:span 3}
+.apparel-placeholder{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;padding:1.5rem;background:linear-gradient(145deg,#e4e8e2,#f7f8f6 55%,#cbd3ca);color:#3c453e;overflow:hidden}
+.apparel-category--wide .apparel-placeholder{aspect-ratio:16/9}
+.apparel-placeholder span{font-size:.72rem;font-weight:800;letter-spacing:.16em}
+.apparel-placeholder small{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#69736b}
+.apparel-category__meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;border-bottom:1px solid rgba(15,17,18,.16)}
+.apparel-category__meta h3{font:700 clamp(1.2rem,2vw,1.65rem) Montserrat,sans-serif}
+.apparel-category__meta span{font-size:.78rem;color:var(--brand-gray-500);white-space:nowrap}
+.apparel-detail-card{padding:1.7rem;border:1px solid rgba(255,255,255,.15);border-radius:1.4rem;min-height:250px;display:flex;flex-direction:column;align-items:flex-start}
+.apparel-detail-card h3{font:800 clamp(1.6rem,3vw,2.2rem) Montserrat,sans-serif;margin:1.2rem 0 .6rem}
+.apparel-detail-card p:not(.eyebrow){color:rgba(255,255,255,.72);margin-bottom:1.1rem}
+.apparel-detail-card span{font-size:.78rem;color:rgba(255,255,255,.48);margin-top:auto}
+.apparel-detail-card a{font-weight:700;text-decoration:underline;margin-top:auto}
+@media(max-width:767px){.apparel-category-grid{grid-template-columns:1fr 1fr;gap:.8rem}.apparel-category,.apparel-category--wide{grid-column:span 1}.apparel-category--wide .apparel-placeholder{aspect-ratio:4/5}.apparel-placeholder{padding:1rem}.apparel-category__meta{align-items:flex-start;flex-direction:column;gap:.3rem}.apparel-hero{min-height:650px}}
+
+
+.apparel-home-visual{min-height:440px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;padding:1.6rem;background:linear-gradient(145deg,#dce2da,#f2f4f0 48%,#bfc9be);color:#354037;border-radius:1.6rem}
+.apparel-home-visual span{font-size:.72rem;font-weight:800;letter-spacing:.18em}
+.apparel-home-visual small{font-size:.72rem;font-weight:700;letter-spacing:.14em;color:#69736b}
+@media(max-width:767px){.apparel-home-visual{min-height:300px}}
