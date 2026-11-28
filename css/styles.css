@@ -376,3 +376,57 @@ body {
 .apparel-color-chip i{display:block;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--swatch);border:1px solid rgba(0,0,0,.12)}
 .apparel-purchase-pending{padding:1.2rem 1.3rem;background:#f3f4f2;border:1px solid rgba(15,17,18,.08);border-radius:1rem}
 @media(max-width:767px){.apparel-product-image-placeholder{min-height:390px}}
+
+
+/* Ajustes editoriales solicitados: titulares de Apparel algo más contenidos. */
+.apparel-home-banner__content h2 {
+  font-size: clamp(3.2rem, 7.2vw, 6.8rem);
+}
+.apparel-home-banner__content > p:not(.eyebrow) {
+  font-size: clamp(.95rem, 1.35vw, 1.12rem);
+}
+.apparel-hero h1 {
+  font-size: clamp(3.2rem, 7.2vw, 6.8rem);
+}
+.apparel-hero__content > p:not(.eyebrow) {
+  font-size: clamp(.95rem, 1.35vw, 1.12rem);
+}
+@media (max-width: 767px) {
+  .apparel-home-banner__content h2 { font-size: clamp(3.1rem, 13vw, 4.7rem); }
+}
+
+/* Acceso editorial a la colección deportiva desde Colecciones. */
+.apparel-collection-callout-wrap { padding: 0 1rem 2rem; }
+.apparel-collection-callout {
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border-radius: 1.6rem;
+  background: #0f1112;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.apparel-collection-callout .eyebrow {
+  color: rgba(255,255,255,.62);
+  margin-bottom: .65rem;
+}
+.apparel-collection-callout h2 {
+  font: 800 clamp(1.8rem, 4vw, 3rem)/1.08 Montserrat, sans-serif;
+  letter-spacing: -.04em;
+  margin-bottom: .65rem;
+}
+.apparel-collection-callout p:not(.eyebrow) {
+  max-width: 38rem;
+  color: rgba(255,255,255,.72);
+}
+.apparel-collection-callout .brand-btn {
+  flex: 0 0 auto;
+  background: #fff;
+  color: #0f1112;
+}
+@media (max-width: 767px) {
+  .apparel-collection-callout { align-items: flex-start; flex-direction: column; }
+}
