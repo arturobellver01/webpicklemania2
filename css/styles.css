@@ -357,3 +357,13 @@ body {
  .apparel-category-photo{padding:1rem}
  .apparel-category__meta{align-items:flex-start;flex-direction:column;gap:.25rem}
 }
+
+
+.apparel-home-banner{position:relative;isolation:isolate;min-height:clamp(560px,72vw,820px);display:flex;align-items:center;overflow:hidden;background:#101312;color:#fff}
+.apparel-home-banner__image{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,rgba(8,12,10,.82),rgba(8,12,10,.32) 65%,rgba(8,12,10,.12)),linear-gradient(0deg,rgba(8,12,10,.45),transparent 65%),url('../img/jugadoras-team.png');background-size:cover;background-position:center 42%;transition:transform 1s ease}
+.apparel-home-banner:hover .apparel-home-banner__image{transform:scale(1.025)}
+.apparel-home-banner__content{width:min(100%,1280px);margin:0 auto;padding:clamp(4rem,9vw,8rem) 1.5rem}
+.apparel-home-banner__content h2{font:900 clamp(4rem,10vw,9rem)/.94 Montserrat,sans-serif;letter-spacing:-.06em;max-width:1000px;margin:1.2rem 0 1.5rem}
+.apparel-home-banner__content>p:not(.eyebrow){font-size:clamp(1.05rem,1.8vw,1.35rem);max-width:550px;color:rgba(255,255,255,.82);margin-bottom:2rem}
+.apparel-home-banner__stamp{position:absolute;right:clamp(1.25rem,5vw,5rem);bottom:2rem;font-size:.62rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.75)}
+@media(max-width:767px){.apparel-home-banner{min-height:690px}.apparel-home-banner__image{background-position:57% center}.apparel-home-banner__content h2{font-size:clamp(3.6rem,15vw,5.5rem)}.apparel-home-banner__stamp{left:1.5rem;right:auto;bottom:1.25rem;font-size:.52rem}}
