@@ -315,3 +315,9 @@ body {
 .apparel-detail-card span{font-size:.78rem;color:rgba(255,255,255,.48);margin-top:auto}
 .apparel-detail-card a{font-weight:700;text-decoration:underline;margin-top:auto}
 @media(max-width:767px){.apparel-category-grid{grid-template-columns:1fr 1fr;gap:.8rem}.apparel-category,.apparel-category--wide{grid-column:span 1}.apparel-category--wide .apparel-placeholder{aspect-ratio:4/5}.apparel-placeholder{padding:1rem}.apparel-category__meta{align-items:flex-start;flex-direction:column;gap:.3rem}.apparel-hero{min-height:650px}}
+
+
+.apparel-home-visual{min-height:440px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;padding:1.6rem;background:linear-gradient(145deg,#dce2da,#f2f4f0 48%,#bfc9be);color:#354037;border-radius:1.6rem}
+.apparel-home-visual span{font-size:.72rem;font-weight:800;letter-spacing:.18em}
+.apparel-home-visual small{font-size:.72rem;font-weight:700;letter-spacing:.14em;color:#69736b}
+@media(max-width:767px){.apparel-home-visual{min-height:300px}}
