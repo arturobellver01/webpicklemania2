@@ -48,7 +48,7 @@ STRIPE_PRICE_TOP_PICKLEMANIA=price_...
 STRIPE_PRICE_TOP_PICKLEMANIA_PERSONALIZED=price_...
 ```
 
-Crea dos Prices recurrentes? No: crea dos Prices de pago único en EUR para el mismo producto Stripe: 34,90 € y 39,90 €. Copia sus respectivos Price IDs exactos. No reutilices IDs de prueba en producción ni al contrario.
+Crea dos Prices de pago único en EUR para el producto: 34,90 € y 39,90 €. Copia sus respectivos Price IDs exactos. No reutilices IDs de prueba en producción ni al contrario.
 
 ## Pendientes antes de activar la nueva colección
 
