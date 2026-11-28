@@ -73,7 +73,7 @@
       image: '',
       // Sustituye estas dos rutas por las fotografías finales cuando estén disponibles.
       gallery: ['img/top-picklemania-front.jpg', 'img/top-picklemania-back.jpg'],
-      colors: ['Blanco', 'Negro'],
+      colors: ['Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino', 'Blanco', 'Negro'],
       sizes: ['XS', 'S', 'M', 'L', 'XL'],
       stripePriceEnv: { standard: 'STRIPE_PRICE_TOP_PICKLEMANIA', personalized: 'STRIPE_PRICE_TOP_PICKLEMANIA_PERSONALIZED' }
     },
