@@ -87,7 +87,7 @@ foreach ($items as $item) {
         if (!in_array($configuration['shirtEdition'] ?? '', $editions, true) || !in_array($configuration['pantsEdition'] ?? '', $editions, true) || !in_array($configuration['shirtSize'] ?? '', $sizes, true) || !in_array($configuration['pantsSize'] ?? '', $sizes, true)) { http_response_code(400); echo json_encode(['error' => 'Configuración de equipación no válida.']); exit; }
     } elseif ($productId === 'picklemania-womens-top') {
         $flags = $configuration['flags'] ?? [];
-        $validTop = in_array($configuration['color'] ?? '', ['Blanco', 'Negro'], true) && in_array($configuration['size'] ?? '', $sizes, true) && is_bool($configuration['personalized'] ?? null);
+        $validTop = in_array($configuration['color'] ?? '', ['Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino', 'Blanco', 'Negro'], true) && in_array($configuration['size'] ?? '', $sizes, true) && is_bool($configuration['personalized'] ?? null);
         if (($configuration['personalized'] ?? false) === true) {
             $allowedFlags = ['España', 'Francia', 'Italia', 'Portugal', 'Alemania', 'Reino Unido', 'Otra'];
             $validFlags = is_array($flags) && count($flags) >= 1 && count($flags) <= count($allowedFlags) && count(array_unique($flags)) === count($flags);
