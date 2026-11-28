@@ -321,3 +321,58 @@ body {
 .apparel-home-visual span{font-size:.72rem;font-weight:800;letter-spacing:.18em}
 .apparel-home-visual small{font-size:.72rem;font-weight:700;letter-spacing:.14em;color:#69736b}
 @media(max-width:767px){.apparel-home-visual{min-height:300px}}
+
+
+/* Apparel: campaña fotográfica a sangre y categorías navegables */
+.apparel-hero{min-height:min(820px,88vh);align-items:center;background:#101312}
+.apparel-hero__image{background-image:linear-gradient(90deg,rgba(8,12,10,.78) 0%,rgba(8,12,10,.36) 58%,rgba(8,12,10,.12) 100%),linear-gradient(0deg,rgba(8,12,10,.42),transparent 55%),url('../img/jugador-pista-fondo.jpg');background-size:cover;background-position:center 42%;transform:scale(1.015)}
+.apparel-hero__content{padding-top:clamp(5rem,10vw,9rem);padding-bottom:clamp(5rem,10vw,9rem)}
+.apparel-hero h1{font-size:clamp(4rem,10vw,9rem);max-width:1100px;text-shadow:0 3px 32px rgba(0,0,0,.2)}
+.apparel-hero__content>p:not(.eyebrow){font-size:clamp(1.05rem,1.8vw,1.35rem);max-width:560px}
+.apparel-hero__signature{position:absolute;right:clamp(1.25rem,5vw,5rem);bottom:2rem;color:rgba(255,255,255,.72);font-size:.62rem;font-weight:700;letter-spacing:.2em;z-index:2}
+.apparel-category-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:1.35rem}
+.apparel-category{grid-column:span 4}
+.apparel-category--wide{grid-column:span 8}
+.apparel-category-photo{position:relative;isolation:isolate;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;padding:1.5rem;overflow:hidden;background:linear-gradient(145deg,#e1e6df,#f5f6f3 55%,#cbd4ca);color:#29332b}
+.apparel-category--wide .apparel-category-photo{aspect-ratio:16/9}
+.apparel-category-photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,17,18,.1),transparent 40%,rgba(15,17,18,.35))}
+.apparel-category-photo span{font-size:.72rem;font-weight:800;letter-spacing:.17em}
+.apparel-category-photo small{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.apparel-category-photo--shirts{background-image:linear-gradient(180deg,rgba(15,17,18,.12),rgba(15,17,18,.3)),url('../img/jugadoras-team.png');background-size:cover;background-position:center}
+.apparel-category-photo--pants{background-image:linear-gradient(145deg,#e4e8e2,#f7f8f6 55%,#cbd3ca)}
+.apparel-category-photo--hoodies{background-image:linear-gradient(145deg,#d9dfd8,#f7f8f6 55%,#c5cec4)}
+.apparel-category-photo--tops{background-image:linear-gradient(145deg,#e4e8e2,#f7f8f6 55%,#cbd3ca)}
+.apparel-category-photo--skirts{background-image:linear-gradient(145deg,#dce2da,#f2f4f0 48%,#bfc9be)}
+.apparel-category__meta{padding:1.15rem 0}
+.apparel-category__meta h3{font-size:clamp(1.25rem,2vw,1.7rem)}
+.apparel-category:hover .apparel-category-photo{filter:brightness(.97)}
+.apparel-category-photo,.apparel-category__meta{transition:filter .25s ease,transform .25s ease}
+@media(max-width:767px){
+ .apparel-hero{min-height:720px}
+ .apparel-hero__image{background-position:58% center}
+ .apparel-hero__signature{left:1.5rem;right:auto;bottom:1.25rem;font-size:.55rem}
+ .apparel-category-grid{grid-template-columns:1fr 1fr;gap:.9rem}
+ .apparel-category,.apparel-category--wide{grid-column:span 1}
+ .apparel-category--wide .apparel-category-photo,.apparel-category-photo{aspect-ratio:4/5}
+ .apparel-category-photo{padding:1rem}
+ .apparel-category__meta{align-items:flex-start;flex-direction:column;gap:.25rem}
+}
+
+
+.apparel-home-banner{position:relative;isolation:isolate;min-height:clamp(560px,72vw,820px);display:flex;align-items:center;overflow:hidden;background:#101312;color:#fff}
+.apparel-home-banner__image{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,rgba(8,12,10,.82),rgba(8,12,10,.32) 65%,rgba(8,12,10,.12)),linear-gradient(0deg,rgba(8,12,10,.45),transparent 65%),url('../img/jugadoras-team.png');background-size:cover;background-position:center 42%;transition:transform 1s ease}
+.apparel-home-banner:hover .apparel-home-banner__image{transform:scale(1.025)}
+.apparel-home-banner__content{width:min(100%,1280px);margin:0 auto;padding:clamp(4rem,9vw,8rem) 1.5rem}
+.apparel-home-banner__content h2{font:900 clamp(4rem,10vw,9rem)/.94 Montserrat,sans-serif;letter-spacing:-.06em;max-width:1000px;margin:1.2rem 0 1.5rem}
+.apparel-home-banner__content>p:not(.eyebrow){font-size:clamp(1.05rem,1.8vw,1.35rem);max-width:550px;color:rgba(255,255,255,.82);margin-bottom:2rem}
+.apparel-home-banner__stamp{position:absolute;right:clamp(1.25rem,5vw,5rem);bottom:2rem;font-size:.62rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.75)}
+@media(max-width:767px){.apparel-home-banner{min-height:690px}.apparel-home-banner__image{background-position:57% center}.apparel-home-banner__content h2{font-size:clamp(3.6rem,15vw,5.5rem)}.apparel-home-banner__stamp{left:1.5rem;right:auto;bottom:1.25rem;font-size:.52rem}}
+
+
+.apparel-product-image-placeholder{min-height:560px;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;padding:1.6rem;background:linear-gradient(145deg,#e1e6df,#f5f6f3 55%,#cbd4ca);color:#354037;border-radius:1.4rem}
+.apparel-product-image-placeholder span{font-size:.7rem;font-weight:800;letter-spacing:.17em}
+.apparel-product-image-placeholder strong{font:800 clamp(1.5rem,3vw,2.4rem) Montserrat,sans-serif;max-width:300px}
+.apparel-color-chip{display:inline-flex;align-items:center;gap:.55rem;border:1px solid rgba(15,17,18,.12);padding:.55rem .8rem;border-radius:999px;font-size:.82rem}
+.apparel-color-chip i{display:block;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--swatch);border:1px solid rgba(0,0,0,.12)}
+.apparel-purchase-pending{padding:1.2rem 1.3rem;background:#f3f4f2;border:1px solid rgba(15,17,18,.08);border-radius:1rem}
+@media(max-width:767px){.apparel-product-image-placeholder{min-height:390px}}

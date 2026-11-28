@@ -7,6 +7,26 @@
     <loc>https://picklemaniaweb.es/marca</loc>
   </url>
   <url>
+    <loc>https://picklemaniaweb.es/ropa-camisetas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://picklemaniaweb.es/ropa-pantalones</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://picklemaniaweb.es/ropa-sudaderas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://picklemaniaweb.es/ropa-faldas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://picklemaniaweb.es/coleccion</loc>
   </url>
   <url>
