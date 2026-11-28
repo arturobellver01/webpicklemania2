@@ -109,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <a href="${cleanUrl('index')}" class="text-sm font-medium text-brand-gray hover:text-brand-black transition-colors">Inicio</a>
         <a href="${cleanUrl('marca')}" class="text-sm font-medium text-brand-gray hover:text-brand-black transition-colors">La Marca</a>
         <a href="${cleanUrl('coleccion')}" class="text-sm font-medium text-brand-gray hover:text-brand-black transition-colors">Colecciones</a>
+        <a href="${cleanUrl('ropa-deportiva')}" class="text-sm font-semibold text-brand-black hover:text-brand-accent transition-colors">Ropa deportiva</a>
         <a href="${cleanUrl('team')}" class="text-sm font-medium text-brand-gray hover:text-brand-black transition-colors">Team</a>
         <a href="${cleanUrl('aprende')}" class="text-sm font-medium text-brand-gray hover:text-brand-black transition-colors">Aprende</a>
         <a href="${cleanUrl('donde-jugar')}" class="text-sm font-medium text-brand-gray hover:text-brand-black transition-colors">Dónde Jugar</a>
@@ -127,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="${cleanUrl('index')}" class="block text-lg font-semibold">Inicio</a>
       <a href="${cleanUrl('marca')}" class="block text-lg font-semibold">La Marca</a>
       <a href="${cleanUrl('coleccion')}" class="block text-lg font-semibold">Colecciones</a>
+      <a href="${cleanUrl('ropa-deportiva')}" class="block text-lg font-semibold">Ropa deportiva</a>
       <a href="${cleanUrl('team')}" class="block text-lg font-semibold">Team</a>
       <a href="${cleanUrl('aprende')}" class="block text-lg font-semibold">Aprende</a>
       <a href="${cleanUrl('donde-jugar')}" class="block text-lg font-semibold">Dónde Jugar</a>
