@@ -167,7 +167,14 @@ foreach ($items as $item) {
 
 $customer = $payload['customer'] ?? null;
 $hasFixedApparelShipping = false;
-foreach ($items as $checkoutItem) { if (is_array($checkoutItem) && (str_starts_with((string)($checkoutItem['productId'] ?? ''), 'picklemania-superpibes-') || (string)($checkoutItem['productId'] ?? '') === 'picklemania-womens-top')) { $hasFixedApparelShipping = true; break; } }
+$hasNewCollection = false;
+foreach ($items as $checkoutItem) {
+    $shippingId = (string)($checkoutItem['productId'] ?? '');
+    if (str_starts_with($shippingId, 'picklemania-superpibes-') || !empty($catalog[$shippingId]['apparel_2026'])) {
+        $hasFixedApparelShipping = true;
+    }
+    if (!empty($catalog[$shippingId]['apparel_2026'])) $hasNewCollection = true;
+}
 $shippingRateByZone = [
     'ES' => 495,
     'CANARIAS' => 1995,
