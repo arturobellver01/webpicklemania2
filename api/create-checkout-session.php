@@ -131,7 +131,7 @@ foreach ($items as $item) {
     }
 
     $personalizationName = trim((string)($configuration['personalizationName'] ?? ''));
-    if ($personalizationName !== '' && $productId !== 'picklemania-womens-top') {
+    if ($personalizationName !== '' && $productId !== 'picklemania-womens-top' && empty($product['apparel_2026'])) {
         if (mb_strlen($personalizationName) > 24) { http_response_code(400); echo json_encode(['error' => 'El nombre de personalización es demasiado largo.']); exit; }
         if (empty($product['allows_personalization'])) {
             http_response_code(400);
