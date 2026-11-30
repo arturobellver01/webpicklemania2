@@ -76,7 +76,6 @@
       gallery: ['img/top-picklemania-front.jpg', 'img/top-picklemania-back.jpg'],
       colors: ['Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino', 'Blanco', 'Negro'],
       sizes: ['XS', 'S', 'M', 'L', 'XL'],
-      sizes: ['XS', 'S', 'M', 'L', 'XL'],
     },
     {
       id: 'picklemania-apparel-shirt', name: 'Camiseta Picklemania', slug: 'camiseta-picklemania', category: 'apparel', type: 'apparel',
