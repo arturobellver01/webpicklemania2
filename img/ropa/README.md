@@ -18,7 +18,7 @@ Las rutas de producto y las galerías se actualizarán cuando los archivos final
 
 Las imágenes que aparecen en las tarjetas de la landing `ropa-deportiva.html` se asignan desde un único archivo: `js/apparel-images.js`.
 
-Edita las rutas de este objeto (líneas 4–10):
+Edita las rutas de este objeto (líneas 4–9):
 
 - `shirts`: actualmente `img/jugadoras-team.png`
 - `pants`: actualmente `img/jugador-pista.jpg`
