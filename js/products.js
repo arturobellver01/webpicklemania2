@@ -8,7 +8,7 @@
     personalization: 500
   };
 
-  const TOP_PICKLEMANIA_PRICES = { standard: 3490, personalized: 3990 };
+  const APPAREL_PRICES = { tops: 3490, shirt: 2990, pants: 3490, hoodie: 5990, skirt: 4990, personalization: 500 };
 
   const PRODUCTS = [
     {
@@ -66,16 +66,40 @@
       slug: 'top-picklemania',
       category: 'apparel',
       type: 'womens-top',
-      price: TOP_PICKLEMANIA_PRICES.standard,
-      personalizationPrice: TOP_PICKLEMANIA_PRICES.personalized - TOP_PICKLEMANIA_PRICES.standard,
+      price: APPAREL_PRICES.tops,
+      personalizationPrice: APPAREL_PRICES.personalization,
+      allowsPersonalization: true,
       displayPrice: '34,90€',
-      description: 'Top deportivo de mujer diseñado para jugar y formar parte de Picklemania.',
+      description: 'Top deportivo Picklemania diseñado para jugar y formar parte de la comunidad.',
       image: '',
       // Sustituye estas dos rutas por las fotografías finales cuando estén disponibles.
       gallery: ['img/top-picklemania-front.jpg', 'img/top-picklemania-back.jpg'],
       colors: ['Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino', 'Blanco', 'Negro'],
       sizes: ['XS', 'S', 'M', 'L', 'XL'],
-      stripePriceEnv: { standard: 'STRIPE_PRICE_TOP_PICKLEMANIA', personalized: 'STRIPE_PRICE_TOP_PICKLEMANIA_PERSONALIZED' }
+    },
+    {
+      id: 'picklemania-apparel-shirt', name: 'Camiseta Picklemania', slug: 'camiseta-picklemania', category: 'apparel', type: 'apparel',
+      price: APPAREL_PRICES.shirt, personalizationPrice: APPAREL_PRICES.personalization, allowsPersonalization: true,
+      displayPrice: '29,90€', description: 'Camiseta deportiva Picklemania para dentro y fuera de la pista.', image: '',
+      colors: ['Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino', 'Blanco', 'Negro'], sizes: ['XS', 'S', 'M', 'L', 'XL']
+    },
+    {
+      id: 'picklemania-apparel-pants', name: 'Pantalón Picklemania', slug: 'pantalon-picklemania', category: 'apparel', type: 'apparel',
+      price: APPAREL_PRICES.pants, personalizationPrice: APPAREL_PRICES.personalization, allowsPersonalization: true,
+      displayPrice: '34,90€', description: 'Pantalón deportivo Picklemania para moverte con libertad.', image: '',
+      colors: ['Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino', 'Blanco', 'Negro'], sizes: ['XS', 'S', 'M', 'L', 'XL']
+    },
+    {
+      id: 'picklemania-apparel-hoodie', name: 'Sudadera Picklemania', slug: 'sudadera-picklemania', category: 'apparel', type: 'apparel',
+      price: APPAREL_PRICES.hoodie, personalizationPrice: APPAREL_PRICES.personalization, allowsPersonalization: true,
+      displayPrice: '59,90€', description: 'Una capa cómoda para antes y después del partido.', image: '',
+      colors: ['Blanco', 'Negro', 'Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino'], sizes: ['XS', 'S', 'M', 'L', 'XL']
+    },
+    {
+      id: 'picklemania-apparel-skirt', name: 'Falda Picklemania', slug: 'falda-picklemania', category: 'apparel', type: 'apparel',
+      price: APPAREL_PRICES.skirt, personalizationPrice: APPAREL_PRICES.personalization, allowsPersonalization: true,
+      displayPrice: '49,90€', description: 'Falda deportiva Picklemania pensada para moverse con libertad.', image: '',
+      colors: ['Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino', 'Blanco', 'Negro'], sizes: ['XS', 'S', 'M', 'L', 'XL']
     },
     {
       id: 'picklemania-superpibes-shirt', name: 'Picklemania x Superpibes — Camiseta', slug: 'superpibes-camiseta', category: 'apparel', type: 'shirt',

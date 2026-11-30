@@ -45,8 +45,11 @@ $catalog = [
     'picklemania-superpibes-shirt' => ['unit_amount' => 2990, 'allows_personalization' => true],
     'picklemania-superpibes-pants' => ['unit_amount' => 3490, 'allows_personalization' => false],
     'picklemania-superpibes-kit' => ['price_id' => getenv('STRIPE_PRICE_SUPERPIBES_KIT') ?: '', 'unit_amount' => 5990, 'allows_personalization' => true],
-    // Price IDs a completar: estándar 34,90 € y personalizado 39,90 €.
-    'picklemania-womens-top' => ['unit_amount' => 3490, 'personalized_unit_amount' => 3990, 'allows_personalization' => true],
+    'picklemania-womens-top' => ['unit_amount' => 3490, 'allows_personalization' => true, 'apparel_2026' => true],
+    'picklemania-apparel-shirt' => ['unit_amount' => 2990, 'allows_personalization' => true, 'apparel_2026' => true],
+    'picklemania-apparel-pants' => ['unit_amount' => 3490, 'allows_personalization' => true, 'apparel_2026' => true],
+    'picklemania-apparel-hoodie' => ['unit_amount' => 5990, 'allows_personalization' => true, 'apparel_2026' => true],
+    'picklemania-apparel-skirt' => ['unit_amount' => 4990, 'allows_personalization' => true, 'apparel_2026' => true],
 ];
 
 $items = $payload['items'] ?? [];
@@ -85,34 +88,57 @@ foreach ($items as $item) {
     if ($quantity === false) { http_response_code(400); echo json_encode(['error' => 'Cantidad no válida.']); exit; }
     if ($productId === 'picklemania-superpibes-kit') {
         if (!in_array($configuration['shirtEdition'] ?? '', $editions, true) || !in_array($configuration['pantsEdition'] ?? '', $editions, true) || !in_array($configuration['shirtSize'] ?? '', $sizes, true) || !in_array($configuration['pantsSize'] ?? '', $sizes, true)) { http_response_code(400); echo json_encode(['error' => 'Configuración de equipación no válida.']); exit; }
-    } elseif ($productId === 'picklemania-womens-top') {
+    } elseif (!empty($catalog[$productId]['apparel_2026'])) {
         $flags = $configuration['flags'] ?? [];
-        $validTop = in_array($configuration['color'] ?? '', ['Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino', 'Blanco', 'Negro'], true) && in_array($configuration['size'] ?? '', $sizes, true) && is_bool($configuration['personalized'] ?? null);
+        $validTop = is_string($configuration['color'] ?? null) && trim($configuration['color']) !== '' && mb_strlen(trim($configuration['color'])) <= 40 && in_array($configuration['size'] ?? '', $sizes, true) && is_bool($configuration['personalized'] ?? null);
         if (($configuration['personalized'] ?? false) === true) {
             $allowedFlags = ['España', 'Francia', 'Italia', 'Portugal', 'Alemania', 'Reino Unido', 'Otra'];
             $validFlags = is_array($flags) && count($flags) >= 1 && count($flags) <= count($allowedFlags) && count(array_unique($flags)) === count($flags);
             if ($validFlags) foreach ($flags as $flag) { if (!in_array($flag, $allowedFlags, true)) { $validFlags = false; break; } }
             $validTop = $validTop && trim((string)($configuration['personalizationName'] ?? '')) !== '' && mb_strlen(trim((string)($configuration['personalizationName'] ?? ''))) <= 24 && $validFlags;
         }
-        if (!$validTop) { http_response_code(400); echo json_encode(['error' => 'Configuración de TOP PICKLEMANIA no válida.']); exit; }
+        if (!$validTop) { http_response_code(400); echo json_encode(['error' => 'Configuración de prenda Picklemania no válida.']); exit; }
     } elseif (str_starts_with($productId, 'picklemania-superpibes-') && (!in_array($configuration['edition'] ?? '', $editions, true) || !in_array($configuration['size'] ?? '', $sizes, true))) { http_response_code(400); echo json_encode(['error' => 'Configuración de producto no válida.']); exit; }
 
     $product = $catalog[$productId];
     if ($productId === 'picklemania-superpibes-shirt') {
         $product['price_id'] = getenv($configuration['edition'] === 'pro' ? 'STRIPE_PRICE_SUPERPIBES_SHIRT_PRO' : 'STRIPE_PRICE_SUPERPIBES_SHIRT_COMPETITION') ?: '';
-    } elseif ($productId === 'picklemania-womens-top') {
-        $isPersonalized = $configuration['personalized'] === true;
-        $product['price_id'] = getenv($isPersonalized ? 'STRIPE_PRICE_TOP_PICKLEMANIA_PERSONALIZED' : 'STRIPE_PRICE_TOP_PICKLEMANIA') ?: '';
-        $product['unit_amount'] = $isPersonalized ? $product['personalized_unit_amount'] : $product['unit_amount'];
+    } elseif (!empty($product['apparel_2026'])) {
+        // La nueva colección usa price_data validado en servidor; no requiere crear Prices manuales en Stripe.
     } elseif ($productId === 'picklemania-superpibes-pants') {
         $product['price_id'] = getenv($configuration['edition'] === 'pro' ? 'STRIPE_PRICE_SUPERPIBES_PANTS_PRO' : 'STRIPE_PRICE_SUPERPIBES_PANTS_COMPETITION') ?: '';
     }
-    if (($product['price_id'] ?? '') === '') { http_response_code(400); echo json_encode(['error' => 'Este producto está pendiente de configuración de precio en Stripe.']); exit; }
-    $subtotalCents += ((int)$product['unit_amount']) * $quantity;
-    $lineItems[] = ['price' => $product['price_id'], 'quantity' => $quantity];
+    $personalizedApparel = !empty($product['apparel_2026']) && ($configuration['personalized'] ?? false) === true;
+    $unitAmount = (int)$product['unit_amount'] + ($personalizedApparel ? 500 : 0);
+    $subtotalCents += $unitAmount * $quantity;
+    if (!empty($product['apparel_2026'])) {
+        $apparelNames = [
+            'picklemania-womens-top' => 'Tops Picklemania',
+            'picklemania-apparel-shirt' => 'Camiseta Picklemania',
+            'picklemania-apparel-pants' => 'Pantalón Picklemania',
+            'picklemania-apparel-hoodie' => 'Sudadera Picklemania',
+            'picklemania-apparel-skirt' => 'Falda Picklemania',
+        ];
+        $color = trim((string)$configuration['color']);
+        $size = (string)$configuration['size'];
+        $lineItems[] = [
+            'price_data' => [
+                'currency' => 'eur',
+                'unit_amount' => $unitAmount,
+                'product_data' => [
+                    'name' => $apparelNames[$productId] ?? 'Prenda Picklemania',
+                    'description' => 'Color: ' . $color . ' · Talla: ' . $size . ($personalizedApparel ? ' · Nombre: ' . trim((string)$configuration['personalizationName']) . ' · Banderas: ' . implode(', ', $configuration['flags']) : ''),
+                ],
+            ],
+            'quantity' => $quantity,
+        ];
+    } else {
+        if (($product['price_id'] ?? '') === '') { http_response_code(400); echo json_encode(['error' => 'Este producto está pendiente de configuración de precio en Stripe.']); exit; }
+        $lineItems[] = ['price' => $product['price_id'], 'quantity' => $quantity];
+    }
 
     $personalizationName = trim((string)($configuration['personalizationName'] ?? ''));
-    if ($personalizationName !== '' && $productId !== 'picklemania-womens-top') {
+    if ($personalizationName !== '' && $productId !== 'picklemania-womens-top' && empty($product['apparel_2026'])) {
         if (mb_strlen($personalizationName) > 24) { http_response_code(400); echo json_encode(['error' => 'El nombre de personalización es demasiado largo.']); exit; }
         if (empty($product['allows_personalization'])) {
             http_response_code(400);
@@ -128,9 +154,15 @@ foreach ($items as $item) {
         $subtotalCents += 500 * $quantity;
         $lineItems[] = ['price' => $personalizationPrice, 'quantity' => $quantity];
     }
-    if ($productId === 'picklemania-womens-top') {
-        $safeConfiguration = ['color' => $configuration['color'], 'size' => $configuration['size'], 'personalized' => $configuration['personalized'], 'personalizationName' => $configuration['personalized'] ? trim((string)$configuration['personalizationName']) : '', 'flags' => $configuration['personalized'] ? array_values($configuration['flags']) : []];
-        $configurationMetadata[$metadataIndex]['configuration'] = $safeConfiguration;
+    if (!empty($product['apparel_2026'])) {
+        $configurationMetadata[$metadataIndex]['configuration'] = [
+            'color' => trim((string)$configuration['color']),
+            'size' => (string)$configuration['size'],
+            'personalized' => $personalizedApparel,
+            'personalizationName' => $personalizedApparel ? trim((string)$configuration['personalizationName']) : '',
+            'flags' => $personalizedApparel ? array_values($configuration['flags']) : [],
+            'unit_amount' => $unitAmount,
+        ];
     }
     if (str_starts_with($productId, 'picklemania-superpibes-')) {
         $safeConfiguration = $productId === 'picklemania-superpibes-kit'
@@ -142,7 +174,14 @@ foreach ($items as $item) {
 
 $customer = $payload['customer'] ?? null;
 $hasFixedApparelShipping = false;
-foreach ($items as $checkoutItem) { if (is_array($checkoutItem) && (str_starts_with((string)($checkoutItem['productId'] ?? ''), 'picklemania-superpibes-') || (string)($checkoutItem['productId'] ?? '') === 'picklemania-womens-top')) { $hasFixedApparelShipping = true; break; } }
+$hasNewCollection = false;
+foreach ($items as $checkoutItem) {
+    $shippingId = (string)($checkoutItem['productId'] ?? '');
+    if (str_starts_with($shippingId, 'picklemania-superpibes-') || !empty($catalog[$shippingId]['apparel_2026'])) {
+        $hasFixedApparelShipping = true;
+    }
+    if (!empty($catalog[$shippingId]['apparel_2026'])) $hasNewCollection = true;
+}
 $shippingRateByZone = [
     'ES' => 495,
     'CANARIAS' => 1995,
@@ -221,8 +260,13 @@ try {
     }
 
     if ($shippingZone !== 'FREE' || $hasFixedApparelShipping) {
-        // Las prendas se envían siempre con porte fijo de 12 € por pedido, sin gratuidad.
-        $shippingAmount = $hasFixedApparelShipping ? 1200 : ($shippingRateByZone[$shippingZone] ?? 0);
+        // La nueva colección tiene un porte de 15 €; Superpibes mantiene sus 12 €.
+        $hasNewCollection = false;
+        foreach ($items as $shippingItem) {
+            $shippingId = (string)($shippingItem['productId'] ?? '');
+            if (!empty($catalog[$shippingId]['apparel_2026'])) { $hasNewCollection = true; break; }
+        }
+        $shippingAmount = $hasNewCollection ? 1500 : ($hasFixedApparelShipping ? 1200 : ($shippingRateByZone[$shippingZone] ?? 0));
         if ($shippingAmount > 0) {
             $lineItems[] = [
                 'price_data' => [
@@ -238,9 +282,9 @@ try {
     // Stripe limita cada valor de metadata a 500 caracteres y cada objeto a 50 claves.
     // Se guarda un registro JSON independiente por artículo, tanto en Checkout Session
     // como en PaymentIntent, evitando truncar el conjunto completo del carrito.
-    if (count($configurationMetadata) > 41) {
+    if (count($configurationMetadata) > 40) {
         http_response_code(400);
-        echo json_encode(['error' => 'El pedido supera el máximo de 41 líneas configurables. Divide el pedido para continuar.']);
+        echo json_encode(['error' => 'El pedido supera el máximo de 40 líneas configurables. Divide el pedido para continuar.']);
         exit;
     }
 

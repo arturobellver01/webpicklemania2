@@ -27,7 +27,8 @@
 
     // Estas prendas se envían con un único porte fijo por pedido, sin umbral gratuito.
     if (options.includesFixedShipping) {
-      return { supported: true, zone: 'FIXED_APPAREL', shipping: 12, freeShipping: false, message: 'Envío de prendas: 12,00 € por pedido', remainingForFree: null };
+      const amount = Number(options.fixedShippingAmount) === 15 ? 15 : 12;
+      return { supported: true, zone: 'FIXED_APPAREL', shipping: amount, freeShipping: false, message: `Envío de prendas: ${amount.toFixed(2).replace('.', ',')} € por pedido`, remainingForFree: null };
     }
 
     if (normalizedCountry === 'ES') {
