@@ -112,6 +112,13 @@ foreach ($items as $item) {
     $unitAmount = (int)$product['unit_amount'] + ($personalizedApparel ? 500 : 0);
     $subtotalCents += $unitAmount * $quantity;
     if (!empty($product['apparel_2026'])) {
+        $apparelNames = [
+            'picklemania-womens-top' => 'Tops Picklemania',
+            'picklemania-apparel-shirt' => 'Camiseta Picklemania',
+            'picklemania-apparel-pants' => 'Pantalón Picklemania',
+            'picklemania-apparel-hoodie' => 'Sudadera Picklemania',
+            'picklemania-apparel-skirt' => 'Falda Picklemania',
+        ];
         $color = trim((string)$configuration['color']);
         $size = (string)$configuration['size'];
         $lineItems[] = [
@@ -119,8 +126,8 @@ foreach ($items as $item) {
                 'currency' => 'eur',
                 'unit_amount' => $unitAmount,
                 'product_data' => [
-                    'name' => (string)$productId,
-                    'description' => 'Color: ' . $color . ' · Talla: ' . $size . ($personalizedApparel ? ' · Personalizada' : ''),
+                    'name' => $apparelNames[$productId] ?? 'Prenda Picklemania',
+                    'description' => 'Color: ' . $color . ' · Talla: ' . $size . ($personalizedApparel ? ' · Nombre: ' . trim((string)$configuration['personalizationName']) . ' · Banderas: ' . implode(', ', $configuration['flags']) : ''),
                 ],
             ],
             'quantity' => $quantity,
@@ -253,7 +260,7 @@ try {
     }
 
     if ($shippingZone !== 'FREE' || $hasFixedApparelShipping) {
-        // Las prendas se envían siempre con porte fijo de 12 € por pedido, sin gratuidad.
+        // La nueva colección tiene un porte de 15 €; Superpibes mantiene sus 12 €.
         $hasNewCollection = false;
         foreach ($items as $shippingItem) {
             $shippingId = (string)($shippingItem['productId'] ?? '');
