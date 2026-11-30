@@ -92,8 +92,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const country = countryNode?.value;
     const postal = postalNode?.value;
 
-    const includesFixedShipping = cart.some((item) => String(item.id || '').startsWith('picklemania-superpibes-') || String(item.id || '') === 'picklemania-womens-top');
-    const shippingEstimate = window.PicklemaniaCheckout?.detectShippingZone(country, postal, subtotal, { includesFixedShipping });
+    const includesNewApparelShipping = cart.some((item) => ['picklemania-womens-top', 'picklemania-apparel-shirt', 'picklemania-apparel-pants', 'picklemania-apparel-hoodie', 'picklemania-apparel-skirt'].includes(String(item.id || item.productId || '')));
+    const includesSuperpibesShipping = cart.some((item) => String(item.id || item.productId || '').startsWith('picklemania-superpibes-'));
+    const includesFixedShipping = includesNewApparelShipping || includesSuperpibesShipping;
+    const fixedShippingAmount = includesNewApparelShipping ? 15 : 12;
+    const shippingEstimate = window.PicklemaniaCheckout?.detectShippingZone(country, postal, subtotal, { includesFixedShipping, fixedShippingAmount });
 
     const shipping = shippingEstimate?.supported ? Number(shippingEstimate.shipping || 0) : 0;
     const total = subtotal + shipping;
@@ -105,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     shippingMessageNode.textContent = shippingEstimate?.message || '';
 
     if (includesFixedShipping && shippingEstimate?.supported) {
-      shippingGapNode.textContent = 'Envío de prendas: 12,00 € por pedido';
+      shippingGapNode.textContent = `Envío de prendas: ${formatPrice(shipping) } por pedido`;
     } else if (shippingEstimate?.supported && !shippingEstimate.freeShipping && typeof shippingEstimate.remainingForFree === 'number' && shippingEstimate.remainingForFree > 0) {
       shippingGapNode.textContent = `Te faltan ${formatPrice(shippingEstimate.remainingForFree)} para envío gratis`;
     } else {
