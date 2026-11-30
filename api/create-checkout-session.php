@@ -282,9 +282,9 @@ try {
     // Stripe limita cada valor de metadata a 500 caracteres y cada objeto a 50 claves.
     // Se guarda un registro JSON independiente por artículo, tanto en Checkout Session
     // como en PaymentIntent, evitando truncar el conjunto completo del carrito.
-    if (count($configurationMetadata) > 41) {
+    if (count($configurationMetadata) > 40) {
         http_response_code(400);
-        echo json_encode(['error' => 'El pedido supera el máximo de 41 líneas configurables. Divide el pedido para continuar.']);
+        echo json_encode(['error' => 'El pedido supera el máximo de 40 líneas configurables. Divide el pedido para continuar.']);
         exit;
     }
 
