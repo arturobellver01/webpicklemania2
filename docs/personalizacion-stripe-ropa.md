@@ -1,63 +1,63 @@
-# Personalización y recuperación de pedidos en Stripe
+# Personalización y checkout de la colección deportiva 2026/2027
 
-## Estado de la implementación
+## Catálogo y precios
 
-La ficha `producto-top-picklemania.html` utiliza `js/top-product.js` y el producto `picklemania-womens-top` definido en `js/products.js`.
+Los precios de la nueva colección están definidos en dos lugares controlados por el proyecto:
 
-- Top estándar: 3.490 céntimos (34,90 €), Price ID de entorno `STRIPE_PRICE_TOP_PICKLEMANIA`.
-- Top personalizado: 3.990 céntimos (39,90 €), Price ID de entorno `STRIPE_PRICE_TOP_PICKLEMANIA_PERSONALIZED`.
-- El frontend solicita color, talla, modalidad y, si corresponde, nombre y una o varias banderas.
-- El nombre tiene un máximo de 24 caracteres.
-- El servidor vuelve a validar los datos y selecciona el Price ID; no acepta un importe enviado por JavaScript como fuente de verdad.
+- Frontend informativo: `js/products.js` (precios en céntimos para mostrar en ficha y carrito).
+- Backend autoritativo: `api/create-checkout-session.php` (catálogo PHP, importes en céntimos).
+
+| Prenda | Estándar | Personalizada |
+|---|---:|---:|
+| Tops | 34,90 € | 39,90 € |
+| Camiseta | 29,90 € | 34,90 € |
+| Pantalón | 34,90 € | 39,90 € |
+| Sudadera | 59,90 € | 64,90 € |
+| Falda | 49,90 € | 54,90 € |
+
+IVA incluido (21 %). La personalización añade 5,00 € por unidad. El servidor calcula el importe con el catálogo PHP; nunca utiliza el precio enviado por el navegador como fuente de verdad.
 
 ## Flujo de datos
 
-1. `js/top-product.js` recoge las variantes seleccionadas y construye `configuration`.
-2. El artículo se añade al carrito con `cartKey` derivada de su configuración. Así, dos tops con distinta talla, color, nombre o banderas permanecen como líneas independientes.
-3. `js/carrito-page.js` envía a `js/checkout.js` únicamente `productId`, cantidad y configuración.
-4. `api/create-checkout-session.php` valida el producto, talla, color, modalidad, nombre y banderas; calcula el Price ID según la modalidad y genera los line items.
-5. Stripe Checkout recibe los Price IDs del servidor. Los precios que aparecen en el navegador no autorizan el cobro.
+1. `js/apparel-product.js` recoge color, talla, estado de personalización, nombre y banderas.
+2. El artículo se añade al carrito con una clave derivada de su configuración. Variantes distintas permanecen como líneas independientes.
+3. `js/carrito-page.js` muestra cada configuración y calcula el resumen estimado.
+4. `js/checkout.js` envía únicamente identificador de producto, cantidad y configuración.
+5. `api/create-checkout-session.php` valida identificador, cantidad, color, talla, nombre y banderas; obtiene el precio del catálogo PHP y crea un line item con `price_data`.
+6. Stripe Checkout recibe el importe calculado en el servidor. El metadato `item_0`, `item_1`, etc. conserva por separado producto, cantidad, color, talla, personalización, nombre, banderas e importe unitario. Los metadatos se guardan en Checkout Session y PaymentIntent.
 
-## Metadatos por artículo
+## ¿Hay que crear nuevos productos o Prices en Stripe?
 
-La versión 2 del backend ya no concatena todas las configuraciones en un único campo `product_configurations` truncado a 500 caracteres.
+Para la nueva colección, no es necesario crear previamente un Price ID por variante. El backend usa `price_data` y establece el importe desde el catálogo PHP. Stripe registra los productos/Prices asociados a la sesión conforme a la API de Checkout.
 
-En su lugar, escribe en los metadatos de Checkout Session y de PaymentIntent:
+Los Price IDs existentes de palas y Superpibes se mantienen. La configuración de Superpibes y su suplemento independiente de personalización no se modifica.
 
-- `schema_version`: versión del formato (actualmente `2`).
-- `item_count`: número de líneas del carrito.
-- `item_0`, `item_1`, etc.: un objeto JSON independiente por línea, con `product_id`, `quantity` y `configuration`.
+## Envío
 
-Cada valor se comprueba antes de crear la sesión para que no supere 500 caracteres. Se limita el pedido a 41 líneas porque Stripe permite como máximo 50 claves por objeto de metadatos y se reservan nueve claves para versión, contador y datos de envío. Si un registro excede el límite, el checkout se rechaza en lugar de truncar silenciosamente los datos.
-
-Para recuperar la personalización desde el Dashboard o la API de Stripe:
-
-1. Localiza la Checkout Session del pedido y consulta sus metadatos `item_0...`.
-2. También puedes abrir el PaymentIntent asociado y consultar los mismos metadatos.
-3. Decodifica cada valor `item_N` como JSON y usa `product_id` para identificar el producto; `configuration` contiene color, talla, modalidad, nombre y banderas para el top.
-4. Usa `item_count` para saber cuántas líneas recorrer. No dependas del antiguo campo agregado `product_configurations`.
-
-Los metadatos del PaymentIntent son útiles para localizar la configuración desde el pago; los de Checkout Session permiten recuperarla directamente desde la sesión. Para una operación de producción con gestión de pedidos, reembolsos, fulfillment y conservación a largo plazo, el siguiente paso recomendado es persistir estos registros en una tabla de pedidos propia (por ejemplo, Supabase) mediante un webhook firmado de Stripe. Los metadatos no sustituyen una base de datos de pedidos.
+- Nueva colección deportiva: 15,00 € una sola vez por pedido.
+- Superpibes sin productos de la nueva colección: se mantiene el porte fijo de 12,00 €.
+- Si un pedido mezcla Superpibes y la nueva colección, se aplica un único porte de 15,00 €.
 
 ## Variables de entorno
 
-Configura en el servidor (nunca en JavaScript público):
+Configura en el servidor, nunca en JavaScript público:
 
 ```dotenv
-STRIPE_PRICE_TOP_PICKLEMANIA=price_...
-STRIPE_PRICE_TOP_PICKLEMANIA_PERSONALIZED=price_...
+STRIPE_SECRET_KEY=sk_live_...
+STRIPE_PRICE_SUPERPIBES_KIT=price_...
+STRIPE_PRICE_SUPERPIBES_SHIRT_PRO=price_...
+STRIPE_PRICE_SUPERPIBES_SHIRT_COMPETITION=price_...
+STRIPE_PRICE_SUPERPIBES_PANTS_PRO=price_...
+STRIPE_PRICE_SUPERPIBES_PANTS_COMPETITION=price_...
+STRIPE_PRICE_SUPERPIBES_PERSONALIZATION=price_...
 ```
 
-Crea dos Prices de pago único en EUR para el producto: 34,90 € y 39,90 €. Copia sus respectivos Price IDs exactos. No reutilices IDs de prueba en producción ni al contrario.
+No compartas ni subas claves secretas al repositorio. La clave de Stripe debe estar definida en el entorno del servidor. `api/config.php` no contiene una clave de reserva.
 
-## Pendientes antes de activar la nueva colección
+## Límites y pendientes operativos
 
-- Crear los productos y Prices de las nuevas prendas en Stripe.
-- Incorporar sus Price IDs al catálogo validado en PHP y probarlos en modo test.
-- Confirmar las tallas reales por prenda y completar el catálogo de banderas si se amplía.
-- Configurar un webhook firmado y una persistencia de pedidos para disponer de un registro operativo y consultable fuera de Stripe.
-- Ejecutar pruebas de extremo a extremo en el entorno de staging antes de publicar.
-
-## Compatibilidad
-
-Se mantienen `allow_promotion_codes`, el cálculo de envío existente y los Price IDs actuales de las palas y de Superpibes. El envío fijo de prendas continúa siendo una única línea de 12 € por pedido.
+- El checkout valida las opciones en servidor y conserva una entrada JSON por línea de carrito en los metadatos.
+- El pedido se limita a 41 líneas configurables para respetar los límites de metadatos de Stripe.
+- Los metadatos no sustituyen una base de datos de pedidos. Para fulfillment, reembolsos y trazabilidad a largo plazo se recomienda un webhook firmado de Stripe y persistencia propia.
+- Ejecutar pruebas de extremo a extremo en modo test y comprobar el pedido creado en Stripe antes de publicar.
+- Confirmar con producción las tallas, colores realmente fabricables y plazos de entrega.
