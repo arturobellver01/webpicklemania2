@@ -57,7 +57,7 @@ No compartas ni subas claves secretas al repositorio. La clave de Stripe debe es
 ## Límites y pendientes operativos
 
 - El checkout valida las opciones en servidor y conserva una entrada JSON por línea de carrito en los metadatos.
-- El pedido se limita a 41 líneas configurables para respetar los límites de metadatos de Stripe.
+- El pedido se limita a 40 líneas configurables para respetar los límites de metadatos de Stripe.
 - Los metadatos no sustituyen una base de datos de pedidos. Para fulfillment, reembolsos y trazabilidad a largo plazo se recomienda un webhook firmado de Stripe y persistencia propia.
 - Ejecutar pruebas de extremo a extremo en modo test y comprobar el pedido creado en Stripe antes de publicar.
 - Confirmar con producción las tallas, colores realmente fabricables y plazos de entrega.
