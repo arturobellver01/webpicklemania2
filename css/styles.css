@@ -430,3 +430,8 @@ body {
 @media (max-width: 767px) {
   .apparel-collection-callout { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Ajustes de la colección 2026/2027. */
+.apparel-collection-callout-wrap { padding-top: 1.25rem; }
+.apparel-category-photo { background-size: cover; background-position: center; }
