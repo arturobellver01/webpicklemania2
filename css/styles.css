@@ -477,3 +477,78 @@ body {
 .apparel-size-guide__table th:first-child { text-align: left; min-width: 145px; }
 .apparel-size-guide__table td { color: var(--brand-gray-500); }
 #apparel-color, #apparel-custom-color, #apparel-personalization-name, #apparel-personalization-flags { background: #fff; outline-offset: 3px; }
+
+
+/* Picklemania Apparel — cuadrícula uniforme para todas las categorías. */
+.apparel-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(.85rem, 2vw, 1.5rem);
+}
+.apparel-category,
+.apparel-category--wide {
+  grid-column: auto !important;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+.apparel-category-photo,
+.apparel-category--wide .apparel-category-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5 !important;
+  min-height: 0;
+  flex: 0 0 auto;
+  background-size: cover;
+  background-position: center;
+  border-radius: 1.1rem;
+}
+.apparel-category__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .45rem .8rem;
+  min-height: 5rem;
+  padding: 1rem .1rem;
+}
+.apparel-category__meta h3 { margin: 0; }
+.apparel-category__meta span { white-space: normal; }
+.apparel-size-guide__measure-key {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+  margin: 0 0 1rem;
+}
+.apparel-size-guide__measure-key > div {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .8rem;
+  border: 1px solid rgba(15,17,18,.1);
+  border-radius: .9rem;
+  background: #fff;
+}
+.apparel-size-guide__letter {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.2rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--brand-black);
+  color: #fff;
+  font-weight: 800;
+}
+.apparel-size-guide__measure-key p { margin: 0; color: var(--brand-gray-500); font-size: .78rem; }
+.apparel-size-guide__measure-key strong { color: var(--brand-black); }
+.apparel-size-guide__note { margin-top: .9rem; }
+@media (max-width: 767px) {
+  .apparel-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .apparel-category__meta { align-items: flex-start; flex-direction: column; min-height: 5rem; }
+  .apparel-size-guide__measure-key { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .apparel-category-grid { grid-template-columns: 1fr; }
+}
