@@ -435,3 +435,27 @@ body {
 /* Ajustes de la colección 2026/2027. */
 .apparel-collection-callout-wrap { padding-top: 1.25rem; }
 .apparel-category-photo { background-size: cover; background-position: center; }
+
+/* Todas las categorías de Apparel comparten el mismo tamaño visual. */
+.apparel-category,
+.apparel-category--wide {
+  grid-column: span 4;
+}
+
+.apparel-category-photo,
+.apparel-category--wide .apparel-category-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+@media (max-width: 767px) {
+  .apparel-category,
+  .apparel-category--wide {
+    grid-column: span 1;
+  }
+
+  .apparel-category-photo,
+  .apparel-category--wide .apparel-category-photo {
+    aspect-ratio: 4 / 5;
+  }
+}
