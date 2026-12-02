@@ -552,3 +552,64 @@ body {
 @media (max-width: 380px) {
   .apparel-category-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Guías de tallas a ancho completo, debajo de la información del producto. */
+.apparel-size-guide--wide {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+  padding: 0;
+}
+.apparel-size-guide--wide .apparel-size-guide__content {
+  width: 100%;
+  padding: 1.25rem 0 1.75rem;
+}
+.apparel-size-guide--wide .apparel-size-guide__content h2 {
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  margin-bottom: .65rem;
+}
+.apparel-size-guide--wide .apparel-size-guide__content > p:not(.apparel-size-guide__note) {
+  font-size: .9rem;
+  max-width: 70rem;
+}
+.apparel-size-guide--wide .apparel-size-guide__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.apparel-size-guide--wide .apparel-size-guide__table {
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+  font-size: .82rem;
+}
+.apparel-size-guide--wide .apparel-size-guide__table th,
+.apparel-size-guide--wide .apparel-size-guide__table td {
+  padding: .85rem .7rem;
+  white-space: nowrap;
+}
+.apparel-size-guide--wide .apparel-size-guide__table th:first-child {
+  min-width: 230px;
+  white-space: normal;
+}
+.apparel-size-guide--wide .apparel-size-guide__table td {
+  font-size: .8rem;
+}
+.apparel-size-guide--wide .apparel-size-guide__note {
+  font-size: .85rem;
+  max-width: 75rem;
+}
+@media (max-width: 767px) {
+  .apparel-size-guide--wide .apparel-size-guide__table {
+    min-width: 650px;
+    font-size: .75rem;
+  }
+  .apparel-size-guide--wide .apparel-size-guide__table th,
+  .apparel-size-guide--wide .apparel-size-guide__table td {
+    padding: .7rem .5rem;
+  }
+  .apparel-size-guide--wide .apparel-size-guide__table th:first-child {
+    min-width: 190px;
+  }
+}
