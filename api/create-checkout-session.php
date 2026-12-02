@@ -84,7 +84,8 @@ foreach ($items as $item) {
     $configurationMetadata[] = ['product_id' => $productId, 'quantity' => $quantity, 'configuration' => []];
     $metadataIndex = count($configurationMetadata) - 1;
     $editions = ['pro', 'competition'];
-    $sizes = ['XS', 'S', 'M', 'L', 'XL', '2XL'];
+    $sizes = ['XS', 'S', 'M', 'L', 'XL'];
+    $apparelSizes = ['XS', 'S', 'M', 'L', 'XL', '2XL'];
     if ($quantity === false) { http_response_code(400); echo json_encode(['error' => 'Cantidad no válida.']); exit; }
     if ($productId === 'picklemania-superpibes-kit') {
         if (!in_array($configuration['shirtEdition'] ?? '', $editions, true) || !in_array($configuration['pantsEdition'] ?? '', $editions, true) || !in_array($configuration['shirtSize'] ?? '', $sizes, true) || !in_array($configuration['pantsSize'] ?? '', $sizes, true)) { http_response_code(400); echo json_encode(['error' => 'Configuración de equipación no válida.']); exit; }
@@ -110,7 +111,7 @@ foreach ($items as $item) {
             && mb_strlen($flagCustom) <= 60
             && (!$personalized || $personalizationName !== '' || $flagCustom !== '');
         $validApparel = $validColor
-            && in_array($size, $sizes, true)
+            && in_array($size, $apparelSizes, true)
             && $validPersonalization;
         if (!$validApparel) { http_response_code(400); echo json_encode(['error' => 'Configuración de prenda Picklemania no válida.']); exit; }
     } elseif (str_starts_with($productId, 'picklemania-superpibes-') && (!in_array($configuration['edition'] ?? '', $editions, true) || !in_array($configuration['size'] ?? '', $sizes, true))) { http_response_code(400); echo json_encode(['error' => 'Configuración de producto no válida.']); exit; }
