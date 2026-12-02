@@ -84,20 +84,35 @@ foreach ($items as $item) {
     $configurationMetadata[] = ['product_id' => $productId, 'quantity' => $quantity, 'configuration' => []];
     $metadataIndex = count($configurationMetadata) - 1;
     $editions = ['pro', 'competition'];
-    $sizes = ['XS', 'S', 'M', 'L', 'XL'];
+    $sizes = ['XS', 'S', 'M', 'L', 'XL', '2XL'];
     if ($quantity === false) { http_response_code(400); echo json_encode(['error' => 'Cantidad no válida.']); exit; }
     if ($productId === 'picklemania-superpibes-kit') {
         if (!in_array($configuration['shirtEdition'] ?? '', $editions, true) || !in_array($configuration['pantsEdition'] ?? '', $editions, true) || !in_array($configuration['shirtSize'] ?? '', $sizes, true) || !in_array($configuration['pantsSize'] ?? '', $sizes, true)) { http_response_code(400); echo json_encode(['error' => 'Configuración de equipación no válida.']); exit; }
     } elseif (!empty($catalog[$productId]['apparel_2026'])) {
-        $flags = $configuration['flags'] ?? [];
-        $validTop = is_string($configuration['color'] ?? null) && trim($configuration['color']) !== '' && mb_strlen(trim($configuration['color'])) <= 40 && in_array($configuration['size'] ?? '', $sizes, true) && is_bool($configuration['personalized'] ?? null);
-        if (($configuration['personalized'] ?? false) === true) {
-            $allowedFlags = ['España', 'Francia', 'Italia', 'Portugal', 'Alemania', 'Reino Unido', 'Otra'];
-            $validFlags = is_array($flags) && count($flags) >= 1 && count($flags) <= count($allowedFlags) && count(array_unique($flags)) === count($flags);
-            if ($validFlags) foreach ($flags as $flag) { if (!in_array($flag, $allowedFlags, true)) { $validFlags = false; break; } }
-            $validTop = $validTop && trim((string)($configuration['personalizationName'] ?? '')) !== '' && mb_strlen(trim((string)($configuration['personalizationName'] ?? ''))) <= 24 && $validFlags;
-        }
-        if (!$validTop) { http_response_code(400); echo json_encode(['error' => 'Configuración de prenda Picklemania no válida.']); exit; }
+        $allowedColorsByProduct = [
+            'picklemania-womens-top' => ['Negro', 'Blanco', 'Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino'],
+            'picklemania-apparel-shirt' => ['Blanco', 'Naranja'],
+            'picklemania-apparel-pants' => ['Negro', 'Blanco', 'Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino'],
+            'picklemania-apparel-hoodie' => ['Blanco'],
+            'picklemania-apparel-skirt' => ['Negro', 'Blanco', 'Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino'],
+        ];
+        $color = trim((string)($configuration['color'] ?? ''));
+        $customColor = trim((string)($configuration['customColor'] ?? ''));
+        $size = (string)($configuration['size'] ?? '');
+        $personalized = $configuration['personalized'] ?? null;
+        $personalizationName = trim((string)($configuration['personalizationName'] ?? ''));
+        $flagCustom = trim((string)($configuration['flagCustom'] ?? ''));
+        $validColor = $customColor !== ''
+            ? ($color === $customColor && mb_strlen($customColor) <= 40)
+            : in_array($color, $allowedColorsByProduct[$productId] ?? [], true);
+        $validPersonalization = is_bool($personalized)
+            && mb_strlen($personalizationName) <= 24
+            && mb_strlen($flagCustom) <= 60
+            && (!$personalized || $personalizationName !== '' || $flagCustom !== '');
+        $validApparel = $validColor
+            && in_array($size, $sizes, true)
+            && $validPersonalization;
+        if (!$validApparel) { http_response_code(400); echo json_encode(['error' => 'Configuración de prenda Picklemania no válida.']); exit; }
     } elseif (str_starts_with($productId, 'picklemania-superpibes-') && (!in_array($configuration['edition'] ?? '', $editions, true) || !in_array($configuration['size'] ?? '', $sizes, true))) { http_response_code(400); echo json_encode(['error' => 'Configuración de producto no válida.']); exit; }
 
     $product = $catalog[$productId];
@@ -109,7 +124,9 @@ foreach ($items as $item) {
         $product['price_id'] = getenv($configuration['edition'] === 'pro' ? 'STRIPE_PRICE_SUPERPIBES_PANTS_PRO' : 'STRIPE_PRICE_SUPERPIBES_PANTS_COMPETITION') ?: '';
     }
     $personalizedApparel = !empty($product['apparel_2026']) && ($configuration['personalized'] ?? false) === true;
-    $unitAmount = (int)$product['unit_amount'] + ($personalizedApparel ? 500 : 0);
+    $baseAmount = (int)$product['unit_amount'];
+    $supplementAmount = $personalizedApparel ? 500 : 0;
+    $unitAmount = $baseAmount + $supplementAmount;
     $subtotalCents += $unitAmount * $quantity;
     if (!empty($product['apparel_2026'])) {
         $apparelNames = [
@@ -120,14 +137,31 @@ foreach ($items as $item) {
             'picklemania-apparel-skirt' => 'Falda Picklemania',
         ];
         $color = trim((string)$configuration['color']);
+        $customColor = trim((string)($configuration['customColor'] ?? ''));
         $size = (string)$configuration['size'];
+        $personalizationName = trim((string)($configuration['personalizationName'] ?? ''));
+        $flagCustom = trim((string)($configuration['flagCustom'] ?? ''));
+        $descriptionParts = ['Color: ' . $color, 'Talla: ' . $size];
+        if ($personalizedApparel && $personalizationName !== '') $descriptionParts[] = 'Nombre: ' . $personalizationName;
+        if ($personalizedApparel && $flagCustom !== '') $descriptionParts[] = 'Bandera personalizada: ' . $flagCustom;
+        $lineMetadata = [
+            'size' => $size,
+            'color' => $color,
+            'custom_color' => $customColor,
+            'flag_custom' => $personalizedApparel ? $flagCustom : '',
+            'personalization_name' => $personalizedApparel ? $personalizationName : '',
+            'base_amount_cents' => (string)$baseAmount,
+            'supplement_cents' => (string)$supplementAmount,
+            'final_unit_amount_cents' => (string)$unitAmount,
+        ];
         $lineItems[] = [
             'price_data' => [
                 'currency' => 'eur',
                 'unit_amount' => $unitAmount,
                 'product_data' => [
                     'name' => $apparelNames[$productId] ?? 'Prenda Picklemania',
-                    'description' => 'Color: ' . $color . ' · Talla: ' . $size . ($personalizedApparel ? ' · Nombre: ' . trim((string)$configuration['personalizationName']) . ' · Banderas: ' . implode(', ', $configuration['flags']) : ''),
+                    'description' => implode(' · ', $descriptionParts),
+                    'metadata' => $lineMetadata,
                 ],
             ],
             'quantity' => $quantity,
@@ -157,11 +191,14 @@ foreach ($items as $item) {
     if (!empty($product['apparel_2026'])) {
         $configurationMetadata[$metadataIndex]['configuration'] = [
             'color' => trim((string)$configuration['color']),
+            'customColor' => trim((string)($configuration['customColor'] ?? '')),
             'size' => (string)$configuration['size'],
             'personalized' => $personalizedApparel,
-            'personalizationName' => $personalizedApparel ? trim((string)$configuration['personalizationName']) : '',
-            'flags' => $personalizedApparel ? array_values($configuration['flags']) : [],
-            'unit_amount' => $unitAmount,
+            'personalizationName' => $personalizedApparel ? trim((string)($configuration['personalizationName'] ?? '')) : '',
+            'flagCustom' => $personalizedApparel ? trim((string)($configuration['flagCustom'] ?? '')) : '',
+            'base_amount_cents' => $baseAmount,
+            'supplement_cents' => $supplementAmount,
+            'final_unit_amount_cents' => $unitAmount,
         ];
     }
     if (str_starts_with($productId, 'picklemania-superpibes-')) {
