@@ -74,14 +74,14 @@
       image: '',
       // Sustituye estas dos rutas por las fotografías finales cuando estén disponibles.
       gallery: ['img/top-picklemania-front.jpg', 'img/top-picklemania-back.jpg'],
-      colors: ['Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino', 'Blanco', 'Negro'],
+      colors: ['Negro', 'Blanco', 'Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino'],
       sizes: ['XS', 'S', 'M', 'L', 'XL'],
     },
     {
       id: 'picklemania-apparel-shirt', name: 'Camiseta Picklemania', slug: 'camiseta-picklemania', category: 'apparel', type: 'apparel',
       price: APPAREL_PRICES.shirt, personalizationPrice: APPAREL_PRICES.personalization, allowsPersonalization: true,
       displayPrice: '29,90€', description: 'Camiseta deportiva Picklemania para dentro y fuera de la pista.', image: '',
-      colors: ['Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino', 'Blanco', 'Negro'], sizes: ['XS', 'S', 'M', 'L', 'XL']
+      colors: ['Blanco', 'Naranja'], sizes: ['XS', 'S', 'M', 'L', 'XL']
     },
     {
       id: 'picklemania-apparel-pants', name: 'Pantalón Picklemania', slug: 'pantalon-picklemania', category: 'apparel', type: 'apparel',
@@ -93,7 +93,7 @@
       id: 'picklemania-apparel-hoodie', name: 'Sudadera Picklemania', slug: 'sudadera-picklemania', category: 'apparel', type: 'apparel',
       price: APPAREL_PRICES.hoodie, personalizationPrice: APPAREL_PRICES.personalization, allowsPersonalization: true,
       displayPrice: '59,90€', description: 'Una capa cómoda para antes y después del partido.', image: '',
-      colors: ['Blanco', 'Negro', 'Chocolate', 'Verde salvia', 'Rosa empolvado', 'Azul marino'], sizes: ['XS', 'S', 'M', 'L', 'XL']
+      colors: ['Blanco'], sizes: ['XS', 'S', 'M', 'L', 'XL']
     },
     {
       id: 'picklemania-apparel-skirt', name: 'Falda Picklemania', slug: 'falda-picklemania', category: 'apparel', type: 'apparel',
