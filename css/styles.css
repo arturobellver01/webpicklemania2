@@ -733,3 +733,70 @@ body {
   .apparel-collection-callout { grid-template-columns: 1fr; }
   .apparel-collection-callout__image { height: 240px; }
 }
+
+
+/* Banner Apparel: fotografía independiente de la colección de Tops a la derecha. */
+.apparel-home-banner__layout {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 6rem) 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .75fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.apparel-home-banner__content {
+  width: 100%;
+  max-width: 700px;
+  margin: 0;
+  padding: 0;
+}
+.apparel-home-banner__product {
+  display: block;
+  align-self: center;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 1.35rem;
+  background: rgba(15,17,18,.72);
+  box-shadow: 0 24px 70px rgba(0,0,0,.3);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.apparel-home-banner__product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 80px rgba(0,0,0,.4);
+}
+.apparel-home-banner__product img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.apparel-home-banner__product-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem 1.2rem;
+}
+.apparel-home-banner__product-caption strong {
+  font: 700 1.3rem Montserrat, sans-serif;
+}
+.apparel-home-banner__product-caption span {
+  font-size: .88rem;
+  color: rgba(255,255,255,.78);
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .apparel-home-banner__layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 4rem 1.25rem 5rem;
+  }
+  .apparel-home-banner__content h2 { font-size: clamp(3rem, 12vw, 4.5rem); }
+  .apparel-home-banner__product { width: min(100%, 430px); }
+  .apparel-home-banner__product-caption { padding: .9rem 1rem 1rem; }
+  .apparel-home-banner__product-caption strong { font-size: 1.15rem; }
+  .apparel-home-banner__product-caption span { font-size: .8rem; }
+}
