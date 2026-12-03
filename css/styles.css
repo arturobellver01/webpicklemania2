@@ -613,3 +613,95 @@ body {
     min-width: 190px;
   }
 }
+
+
+/* Apparel home: composición editorial con fotografía de producto y flecha ajustable. */
+.apparel-home-banner--split {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  padding: clamp(3rem, 6vw, 5.5rem) max(1.5rem, calc((100vw - 1280px) / 2));
+}
+.apparel-home-banner--split .apparel-home-banner__content {
+  width: 100%;
+  max-width: 650px;
+  margin: 0;
+  padding: 1.5rem 0;
+}
+.apparel-home-banner--split .apparel-home-banner__content h2 { max-width: 650px; }
+.apparel-home-banner__visual {
+  --apparel-image-x: 50%;
+  --apparel-image-y: 34%;
+  --apparel-arrow-left: 2%;
+  --apparel-arrow-top: 43%;
+  --apparel-arrow-rotation: 0deg;
+  position: relative;
+  min-width: 0;
+  min-height: clamp(430px, 48vw, 650px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.apparel-home-banner__product-link {
+  display: block;
+  width: min(100%, 560px);
+  height: clamp(430px, 48vw, 650px);
+  overflow: hidden;
+  border-radius: 1.6rem;
+  background: #dfe4de;
+}
+.apparel-home-banner__model {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--apparel-image-x) var(--apparel-image-y);
+  transition: transform .6s ease;
+}
+.apparel-home-banner__product-link:hover .apparel-home-banner__model { transform: scale(1.035); }
+.apparel-home-banner__arrow {
+  position: absolute;
+  z-index: 2;
+  left: var(--apparel-arrow-left);
+  top: var(--apparel-arrow-top);
+  width: clamp(64px, 9vw, 120px);
+  color: #fff;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,.7));
+  transform: rotate(var(--apparel-arrow-rotation));
+  transition: color .2s ease, transform .2s ease;
+}
+.apparel-home-banner__arrow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.apparel-home-banner__arrow:hover { color: var(--brand-accent); }
+.apparel-home-banner__buy {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .85rem 1.2rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f1112;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+.apparel-home-banner__stamp { z-index: 3; }
+.apparel-collection-callout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; }
+.apparel-collection-callout__image { display: block; min-width: 0; height: clamp(220px, 28vw, 340px); overflow: hidden; border-radius: 1.1rem; }
+.apparel-collection-callout__image img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 34%; transition: transform .5s ease; }
+.apparel-collection-callout__image:hover img { transform: scale(1.04); }
+.apparel-collection-callout__content { min-width: 0; }
+@media (max-width: 767px) {
+  .apparel-home-banner--split { grid-template-columns: 1fr; gap: 1.25rem; padding: 3rem 1.25rem 4.5rem; }
+  .apparel-home-banner--split .apparel-home-banner__content { padding: 0; }
+  .apparel-home-banner__visual { min-height: 390px; }
+  .apparel-home-banner__product-link { height: 390px; width: 100%; }
+  .apparel-home-banner__arrow { width: 76px; }
+  .apparel-home-banner__stamp { left: 1.25rem; right: auto; bottom: 1rem; }
+  .apparel-collection-callout { grid-template-columns: 1fr; }
+  .apparel-collection-callout__image { height: 240px; width: 100%; }
+}

@@ -1,5 +1,12 @@
 window.PICKLEMANIA_ARTICLES = [
   {
+    title: '¿Puede el pickleball convertirse en un deporte de referencia en Europa?',
+    category: 'Comunidad',
+    description: 'Una reflexión sobre las oportunidades, los retos y el papel de las comunidades en la consolidación del pickleball en Europa.',
+    readingTime: '9 min',
+    url: '/guias/puede-el-pickleball-convertirse-en-un-deporte-de-referencia-en-europa'
+  },
+  {
     title: 'Cómo introducir el pickleball en los colegios: una oportunidad para las nuevas generaciones',
     category: 'Comunidad',
     description: 'Descubre cómo introducir el pickleball en los colegios y fomentar la coordinación, la convivencia y los hábitos deportivos.',
