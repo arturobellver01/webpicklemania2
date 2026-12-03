@@ -705,3 +705,31 @@ body {
   .apparel-collection-callout { grid-template-columns: 1fr; }
   .apparel-collection-callout__image { height: 240px; width: 100%; }
 }
+
+
+/* Imagen visible en el bloque editorial de Colección deportiva. */
+.apparel-collection-callout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+}
+.apparel-collection-callout__image {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: clamp(240px, 30vw, 360px);
+  overflow: hidden;
+  border-radius: 1.1rem;
+}
+.apparel-collection-callout__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+.apparel-collection-callout__content { min-width: 0; }
+@media (max-width: 767px) {
+  .apparel-collection-callout { grid-template-columns: 1fr; }
+  .apparel-collection-callout__image { height: 240px; }
+}
